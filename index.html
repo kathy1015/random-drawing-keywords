@@ -5,38 +5,74 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>随机绘画主题抽签</title>
   <link rel="stylesheet" href="style.css" />
+  <!-- 引入 Phosphor Icons (粗线条风格) -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
 <body>
   <header class="site-header">
-    <h1>随机绘画主题抽签</h1>
-    <p class="subtitle">点击抽取，快速生成练习主题</p>
-  </header>
+      <h1>🎨 绘画灵感大转盘</h1>
+    </header>
 
   <main class="container">
     <!-- 第一级：分类选择 -->
     <section id="level1-selection" class="level-selection">
       <h2>请选择练习类型</h2>
       <div class="category-grid">
-        <div class="category-card" data-category="role-avatar">
-          <div class="card-content">
-            <h3>角色-头像</h3>
+        <!-- 角色-头像 -->
+        <div class="category-card theme-blue" data-category="role-avatar">
+          <div class="card-body">
+            <div class="icon-box">
+              <i class="ph-bold ph-user"></i>
+            </div>
+            <div class="text-content">
+              <h3>角色-头像</h3>
+              <p class="subtitle-text">Headshot</p>
+            </div>
+          </div>
+          <div class="meta-bar">
             <div class="mini-segmented-control" id="avatar-mode-control">
-              <button class="mini-segment-btn active" data-value="human">人类</button>
               <button class="mini-segment-btn" data-value="animal">动物</button>
+              <button class="mini-segment-btn active" data-value="human">人类</button>
             </div>
           </div>
         </div>
-        <div class="category-card" data-category="role-fullbody">
-          <h3>角色-单人全身</h3>
+
+        <!-- 场景 -->
+        <div class="category-card theme-orange" data-category="scene">
+          <div class="card-body">
+            <div class="icon-box">
+              <i class="ph-bold ph-mountains"></i>
+            </div>
+            <div class="text-content">
+              <h3>场景练习</h3>
+              <p class="subtitle-text">Environment</p>
+            </div>
+          </div>
+          <div class="meta-bar" style="visibility: hidden;">
+            <!-- 仅作占位，保持高度一致 -->
+            <div class="mini-segmented-control">
+               <button class="mini-segment-btn">&nbsp;</button>
+            </div>
+          </div>
         </div>
-        <div class="category-card" data-category="role-duo">
-          <h3>角色-双人互动</h3>
-        </div>
-        <div class="category-card" data-category="scene">
-          <h3>场景</h3>
-        </div>
-        <div class="category-card" data-category="still-life">
-          <h3>静物</h3>
+
+        <!-- 静物 -->
+        <div class="category-card theme-red" data-category="still-life">
+          <div class="card-body">
+            <div class="icon-box">
+              <i class="ph-bold ph-bread"></i>
+            </div>
+            <div class="text-content">
+              <h3>静物写生</h3>
+              <p class="subtitle-text">Still Life</p>
+            </div>
+          </div>
+          <div class="meta-bar" style="visibility: hidden;">
+            <!-- 仅作占位，保持高度一致 -->
+            <div class="mini-segmented-control">
+               <button class="mini-segment-btn">&nbsp;</button>
+            </div>
+          </div>
         </div>
       </div>
       <button id="nextBtn" class="primary-btn" disabled>下一步</button>
@@ -46,9 +82,7 @@
     <section id="drawing-module" class="result" style="display: none;">
       <div class="result-header">
         <button id="backBtn" class="icon-btn" aria-label="返回上一级">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M19 12H5M12 19l-7-7 7-7"/>
-          </svg>
+          <i class="ph-bold ph-arrow-left"></i>
           返回
         </button>
         <h2>抽签结果</h2>
@@ -57,25 +91,46 @@
 
       <div class="result-grid">
         <div class="result-item">
+          <div class="label">动作：</div>
+          <div id="poseResult" class="value">
+             <a href="#" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: none;">点击查看参考</a>
+          </div>
+        </div>
+        <div class="result-item" id="angleResultItem">
           <div class="label">角度：</div>
           <div id="angleResult" class="value">—</div>
+        </div>
+        <div class="result-item" id="materialResultItem" style="display:none;">
+          <div class="label">材质：</div>
+          <div id="materialResult" class="value">—</div>
+        </div>
+        <div class="result-item" id="lightResultItem">
+          <div class="label">光源：</div>
+          <div id="lightResult" class="value">—</div>
+        </div>
+        <div class="result-item" id="perspectiveResultItem" style="display:none;">
+          <div class="label">透视：</div>
+          <div id="perspectiveResult" class="value">—</div>
         </div>
         <div class="result-item" id="speciesResultItem">
           <div class="label">物种：</div>
           <div id="speciesResult" class="value">—</div>
         </div>
-        <div class="result-item">
-          <div class="label">光源：</div>
-          <div id="lightResult" class="value">—</div>
+        <div class="result-item" id="expressionResultItem">
+          <div class="label">表情：</div>
+          <div id="expressionResult" class="value">—</div>
+        </div>
+        <div class="result-item" id="accessoryResultItem">
+          <div class="label">装饰 / 特征：</div>
+          <div id="accessoryResult" class="value">—</div>
         </div>
       </div>
-      <button id="drawBtn" class="primary-btn" aria-label="点击抽取">点击抽取</button>
-      <p class="hint">提示：角度从两组各抽一个组合；如果抽到侧面，会随机为左侧面或右侧面。</p>
+      <button id="drawBtn" class="primary-btn" aria-label="出题吧！">出题吧！</button>
     </section>
   </main>
 
   <footer class="site-footer">
-    <small>© 随机绘画主题 · 练习更高效</small>
+    <small>© 画画嘛，最重要是开心啦</small>
   </footer>
 
   <script src="script.js"></script>
