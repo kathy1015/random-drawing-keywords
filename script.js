@@ -194,8 +194,8 @@ nextBtn.addEventListener("click", () => {
   // 更新结果页的视觉主题
   const themeMap = {
     "role-avatar": { class: "theme-blue", name: "角色-头像" },
-    "scene": { class: "theme-orange", name: "场景练习" },
-    "still-life": { class: "theme-red", name: "静物写生" }
+    "scene": { class: "theme-orange", name: "场景" },
+    "still-life": { class: "theme-red", name: "静物" }
   };
   
   const theme = themeMap[currentCategory];
